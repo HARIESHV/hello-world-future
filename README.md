@@ -82,6 +82,10 @@ curl http://localhost:5001/api/hello
 # {"message":"Hello World!"}
 ```
 
+### Deploy to Vercel
+
+`vercel.json` sets the build command to `npm run build` and the output directory to `web/dist`. The `api/hello.js` serverless function provides the same `GET /api/hello` → `{"message":"Hello World!"}` endpoint on Vercel, so the deployed app works without a separate Express server. Import the repository in Vercel and deploy with the default settings.
+
 ### Optional MongoDB
 
 Set `MONGODB_URI` to enable an optional MongoDB connection (the app does not require a database):
