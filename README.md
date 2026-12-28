@@ -1,149 +1,113 @@
-# HELLO WORLD! — Welcome to the Future
+# Hello World 3D — Flutter Android App
 
-A premium, futuristic **single-screen** Hello World application built with Flutter, React (Vite), Express, Three.js, and GSAP. Opens directly into a glowing 3D Hello World experience — no login, no extra pages, no extra features.
+A premium, futuristic **single-screen** 3D Hello World application built with **Flutter and Dart only** for Android. No web technologies, no backend, no login, and no extra screens.
 
-## Highlights
+## What's inside
 
-- **One screen only**: animated gradient `HELLO WORLD!` headline + `Welcome to the Future.` subtitle + one `Say Hello` button.
-- **3D scene (Web / Three.js)**: rotating 3D Earth with procedural glowing continents, city lights, clouds and Fresnel atmosphere; floating neon cubes, spheres and icosahedrons; 3 glowing orbital rings with travelling satellites; 2,200 twinkling stars; extruded 3D `HELLO WORLD` typography; smooth GSAP camera entrance, parallax drift, drag-to-rotate with inertia, and bloom glow.
-- **3D scene (Flutter / pure Dart)**: perspective-projected rotating Earth with continents, lat/long wireframe, city lights, Fresnel rim; tilted neon rings with depth-correct occlusion; tumbling 3D cubes & glowing orbs; 170 twinkling 3D stars; orbiting 3D `HELLO WORLD` characters; drag-to-rotate with inertia — zero native plugins required.
-- **Glassmorphism UI + GSAP/Flutter animations**: staggered neon letter entrance, shimmering glass button, animated glass popup displaying `Hello! Have a Wonderful Day!` with live `GET /api/hello` response.
-- **Theme**: `#080B12` background, `#00E5FF` neon cyan, `#8B5CF6` electric purple, `#FFFFFF` white.
-- **Responsive**: desktop, tablet, mobile with adaptive camera distance and fluid typography.
+- **One screen only**: animated gradient `HELLO WORLD!` headline and `Welcome to the World of Innovation.` subtitle.
+- **Interactive 3D scene** (`CustomPainter` + `vector_math` perspective projection):
+  - Rotating 3D Earth with glowing continents, lat/long wireframe, city lights, Fresnel neon rim and atmospheric aura.
+  - 3 tilted glowing orbital rings with travelling satellites and depth-correct occlusion.
+  - Floating, tumbling 3D cubes, octahedrons and glowing orbs.
+  - 260 animated twinkling stars / light particles.
+  - Orbiting perspective-projected 3D `HELLO WORLD` typography.
+  - Drag anywhere to rotate the entire 3D world with inertia.
+- **Material 3 + AnimationController**: staggered letter-by-letter neon entrance, pulsing glow, animated glass button and animated Lottie glow rings inside the popup.
+- **One button**: `SAY HELLO` → animated glassmorphism popup showing `Hello! Have a Wonderful Day!`. Tap the backdrop (or press Esc) to dismiss.
+- **Clean UI**: debug banner disabled, no AppBar, no loading overlays, no scrollbars, no unwanted panels or borders; edge-to-edge dark system bars and portrait orientation.
 
-## Project Structure
+### Theme
+
+| Role | Color |
+|---|---|
+| Background | `#080B12` |
+| Neon cyan | `#00E5FF` |
+| Electric purple | `#8B5CF6` |
+| White | `#FFFFFF` |
+
+## Project structure
 
 ```
 .
-├── package.json            # Root helper scripts (install:all, dev, start, build)
-├── backend/
-│   ├── package.json        # express, cors, optional mongodb
-│   └── server.js           # GET /api/hello -> {"message":"Hello World!"} + static web build
-├── web/
-│   ├── index.html
-│   ├── vite.config.js      # /api proxy to Express
-│   └── src/
-│       ├── main.jsx
-│       ├── App.jsx         # Single screen, GSAP entrance + popup
-│       ├── styles.css      # Glassmorphism, neon gradients, responsive layout
-│       └── scene/
-│           ├── HelloWorldScene.js  # Three.js 3D scene + GSAP camera/entrance/pulse
-│           └── earthTexture.js     # Procedural Earth & cloud textures
-└── flutter_app/
-    ├── pubspec.yaml
-    ├── analysis_options.yaml
-    ├── web/index.html
-    └── lib/
-        ├── main.dart                    # Single screen + glass popup
-        ├── services/hello_service.dart  # GET /api/hello
-        ├── scene/math3d.dart            # Vec3 + perspective camera
-        └── widgets/cosmic_scene.dart    # Interactive 3D CustomPainter
+├── android/                      # Android native configuration + launcher icons
+│   └── app/
+│       ├── build.gradle.kts      # applicationId, minSdk 23, release build
+│       └── src/main/
+│           ├── AndroidManifest.xml   # portrait, hardware acceleration, theme
+│           ├── res/values/strings.xml    # app_name = Hello World 3D
+│           ├── res/values/colors.xml
+│           ├── res/values/styles.xml
+│           └── res/mipmap-*/ic_launcher*.png   # professional neon Earth icon
+├── assets/
+│   ├── fonts/                    # Orbitron + Space Grotesk (OFL licensed)
+│   └── lottie/hello_glow.json    # free Lottie glow animation
+├── lib/
+│   ├── main.dart                 # Material 3 app, edge-to-edge, no debug banner
+│   ├── screens/hello_world_screen.dart  # single screen, AnimationControllers
+│   ├── scene/
+│   │   ├── math3d.dart           # Vector3 / Matrix4 camera & projection
+│   │   ├── earth_data.dart       # coastline & city-light coordinates
+│   │   └── cosmic_painter.dart   # CustomPainter 3D renderer
+│   ├── widgets/hello_popup.dart  # glassmorphism + Lottie popup
+│   └── theme/app_colors.dart
+├── test/widget_test.dart
+├── pubspec.yaml
+└── analysis_options.yaml
 ```
 
-## Prerequisites
+## Requirements
 
-- Node.js 18+ and npm
-- Flutter SDK 3.x+ with Dart 3 (only needed for the mobile/Flutter app)
-- MongoDB is **optional** — the app works fully without it.
+- Flutter SDK 3.x with Dart 3
+- Android SDK (platform 34+, build-tools 34+) and JDK 17
+- An Android phone running Android 6.0 (API 23) or newer
 
-## Quick Start — Web (React + Three.js + Express)
-
-### 1. Install dependencies
+## Setup
 
 ```bash
-npm install
-```
-
-A `postinstall` hook automatically installs `backend/` and `web/` dependencies too (or run `npm run install:all` explicitly). `npm run build` also ensures `web/` dependencies are present before invoking Vite.
-
-### 2. Development mode (two servers)
-
-```bash
-npm run dev
-```
-
-- Web (Vite): `http://localhost:5173` (Vite automatically uses the next free port if 5173 is busy)
-- API (Express): `http://localhost:5001`
-- Vite proxies `/api` → `http://localhost:5001`, so `fetch('/api/hello')` works out of the box.
-
-### 3. Production / single-server mode
-
-```bash
-npm run build
-npm start
-```
-
-Open `http://localhost:5001` — Express serves the built web app and `/api/hello` from the same origin.
-
-### Verify the API
-
-```bash
-curl http://localhost:5001/api/hello
-# {"message":"Hello World!"}
-```
-
-### Deploy to Vercel
-
-`vercel.json` sets the build command to `npm run build` and the output directory to `web/dist`. The `api/hello.js` serverless function provides the same `GET /api/hello` → `{"message":"Hello World!"}` endpoint on Vercel, so the deployed app works without a separate Express server. Import the repository in Vercel and deploy with the default settings.
-
-### Optional MongoDB
-
-Set `MONGODB_URI` to enable an optional MongoDB connection (the app does not require a database):
-
-```bash
-MONGODB_URI="mongodb://127.0.0.1:27017/helloworld" PORT=5001 npm --prefix backend start
-```
-
-Change the backend port with `PORT=5055 npm --prefix backend start` (and set `VITE_API_URL=http://localhost:5055` for Vite dev).
-
-## Flutter App (Mobile / Desktop / Web)
-
-### 1. Generate platform folders (if not present)
-
-The Flutter source (`lib/`, `web/`, `pubspec.yaml`) is included. If you are starting from this folder directly, generate the native Android/iOS scaffolding once:
-
-```bash
-cd flutter_app
-flutter create . --platforms=android,ios,web --org=com.future.helloworld
-```
-
-> If `flutter create` overwrites `web/index.html`, restore `web/index.html` from this repository to keep the Orbitron/Space Grotesk fonts.
-
-### 2. Add Android internet permission
-
-In `flutter_app/android/app/src/main/AndroidManifest.xml`, add above `<application>`:
-
-```xml
-<uses-permission android:name="android.permission.INTERNET" />
-```
-
-(Required only for calling `/api/hello`; the 3D scene and popup still work offline.)
-
-### 3. Install & run
-
-```bash
-cd flutter_app
 flutter pub get
-flutter run
+flutter analyze
+flutter test
 ```
 
-- **Android emulator**: default API base is `http://10.0.2.2:5001` (host machine's Express server).
-- **Physical device / LAN**: run the backend with `PORT=5001` and pass your machine's LAN IP:
+## Run on a device
+
+Enable USB debugging on your Android phone, connect it, then:
 
 ```bash
-flutter run --dart-define=API_BASE_URL=http://192.168.1.10:5001
+flutter devices
+flutter run --release
 ```
 
-- **Flutter Web**: relative `/api/hello` is used; serve behind the Express static build or any proxy that forwards `/api` to port 5001.
+## Build the release APK
 
-The Flutter app is self-contained: its interactive 3D scene is rendered with a custom Dart perspective painter, so it needs no WebView, no Three.js runtime, and no platform-specific 3D plugins.
+```bash
+flutter build apk --release
+```
 
-## Controls
+The installable APK is generated at:
 
-- Click / tap **Say Hello** → animated glass popup: `Hello! Have a Wonderful Day!`
-- Drag anywhere on the 3D scene → rotate Earth, rings, cubes and orbiting typography with inertia.
-- Click / tap the backdrop or press `Esc` → dismiss the popup.
+```
+build/app/outputs/flutter-apk/app-release.apk
+```
 
-## Scope
+Install it on a phone with:
 
-Strictly a Hello World application: one screen, one button, `GET /api/hello`, nothing else. Uses only free and open-source packages (React, Vite, Three.js, GSAP, Express, CORS, MongoDB driver, Flutter, `http`).
+```bash
+adb install -r build/app/outputs/flutter-apk/app-release.apk
+```
+
+### Notes on signing
+
+The release APK is signed with the default Android debug key so it installs directly on phones for testing and distribution outside the Play Store. For Play Store publishing, create your own keystore and add `android/key.properties` (already gitignored) plus a signing block in `android/app/build.gradle.kts`.
+
+## Configuration
+
+- **Application name**: `Hello World 3D` (`android/app/src/main/res/values/strings.xml`)
+- **Package / application ID**: `com.future.helloworld3d`
+- **Minimum SDK**: 23 (Android 6.0)
+- **Orientation**: portrait only
+- **Hardware acceleration**: enabled
+
+## License
+
+Fonts are bundled under the SIL Open Font License (see `assets/fonts/OFL-*.txt`). All code is free and open source.
