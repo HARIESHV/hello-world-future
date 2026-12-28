@@ -51,10 +51,10 @@ A premium, futuristic **single-screen** Hello World application built with Flutt
 ### 1. Install dependencies
 
 ```bash
-npm run install:all
+npm install
 ```
 
-(Or install individually: `npm --prefix backend install && npm --prefix web install`)
+A `postinstall` hook automatically installs `backend/` and `web/` dependencies too (or run `npm run install:all` explicitly). `npm run build` also ensures `web/` dependencies are present before invoking Vite.
 
 ### 2. Development mode (two servers)
 
