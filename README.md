@@ -31,7 +31,7 @@ A premium, futuristic **single-screen** 3D Hello World application built with **
 .
 ├── android/                      # Android native configuration + launcher icons
 │   └── app/
-│       ├── build.gradle.kts      # applicationId, minSdk 23, release build
+│       ├── build.gradle.kts      # applicationId, minSdk 24, release build
 │       └── src/main/
 │           ├── AndroidManifest.xml   # portrait, hardware acceleration, theme
 │           ├── res/values/strings.xml    # app_name = Hello World 3D
@@ -59,7 +59,7 @@ A premium, futuristic **single-screen** 3D Hello World application built with **
 
 - Flutter SDK 3.x with Dart 3
 - Android SDK (platform 34+, build-tools 34+) and JDK 17
-- An Android phone running Android 6.0 (API 23) or newer
+- An Android phone running Android 7.0 (API 24) or newer
 
 ## Setup
 
@@ -104,7 +104,7 @@ The release APK is signed with the default Android debug key so it installs dire
 
 - **Application name**: `Hello World 3D` (`android/app/src/main/res/values/strings.xml`)
 - **Package / application ID**: `com.future.helloworld3d`
-- **Minimum SDK**: 23 (Android 6.0)
+- **Minimum SDK**: 24 (Android 7.0, Flutter's default)
 - **Orientation**: portrait only
 - **Hardware acceleration**: enabled
 
